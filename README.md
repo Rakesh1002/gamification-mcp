@@ -2,8 +2,8 @@
 
 A free, public [Model Context Protocol](https://modelcontextprotocol.io) server that gives coding agents a working knowledge of the **8 Core Drives** (Octalysis) gamification framework. Game and app developers can use it to design, review and build gamification that motivates people without manipulating them.
 
-- **MCP endpoint:** `https://gamification-mcp.comfyfw.workers.dev/mcp` (Streamable HTTP, stateless, read-only, no auth)
-- **Landing page with setup for each client:** https://gamification-mcp.comfyfw.workers.dev
+- **MCP endpoint:** `https://gamify.roushan.xyz/mcp` (Streamable HTTP, stateless, read-only, no auth)
+- **Landing page with setup for each client:** https://gamify.roushan.xyz
 - Runs on Cloudflare Workers. It makes no LLM calls: the server supplies structured knowledge, rubrics and specs, and your agent does the reasoning.
 
 > **Unofficial.** This project summarizes ideas from Yu-kai Chou's book *[Actionable Gamification: Beyond Points, Badges, and Leaderboards](https://yukaichou.com/gamification-book/)* and his Octalysis framework, in its own words. It contains no text from the book and is not affiliated with or endorsed by the author or The Octalysis Group. Read the book for the full framework and case studies.
@@ -14,46 +14,46 @@ Replace the URL if you self-host.
 
 **Claude Code**
 ```bash
-claude mcp add --transport http gamify https://gamification-mcp.comfyfw.workers.dev/mcp
+claude mcp add --transport http gamify https://gamify.roushan.xyz/mcp
 ```
 Or commit a project `.mcp.json`:
 ```json
-{ "mcpServers": { "gamify": { "type": "http", "url": "https://gamification-mcp.comfyfw.workers.dev/mcp" } } }
+{ "mcpServers": { "gamify": { "type": "http", "url": "https://gamify.roushan.xyz/mcp" } } }
 ```
 
 **Cursor** (`~/.cursor/mcp.json` or `.cursor/mcp.json`)
 ```json
-{ "mcpServers": { "gamify": { "url": "https://gamification-mcp.comfyfw.workers.dev/mcp" } } }
+{ "mcpServers": { "gamify": { "url": "https://gamify.roushan.xyz/mcp" } } }
 ```
 
 **VS Code / GitHub Copilot** (workspace `.mcp.json` or `~/.copilot/mcp-config.json`)
 ```json
-{ "mcpServers": { "gamify": { "type": "http", "url": "https://gamification-mcp.comfyfw.workers.dev/mcp" } } }
+{ "mcpServers": { "gamify": { "type": "http", "url": "https://gamify.roushan.xyz/mcp" } } }
 ```
 Older setups use `.vscode/mcp.json` with `{"servers": {"gamify": {"type": "http", "url": "…"}}}`.
 
 **Windsurf / Devin Desktop** (`.devin/mcp_config.json` or `~/.config/devin/mcp_config.json`)
 ```json
-{ "mcpServers": { "gamify": { "url": "https://gamification-mcp.comfyfw.workers.dev/mcp", "transport": "http" } } }
+{ "mcpServers": { "gamify": { "url": "https://gamify.roushan.xyz/mcp", "transport": "http" } } }
 ```
 Older Windsurf builds use `~/.codeium/windsurf/mcp_config.json` with `"serverUrl"`.
 
 **OpenAI Codex CLI** (`~/.codex/config.toml`)
 ```toml
 [mcp_servers.gamify]
-url = "https://gamification-mcp.comfyfw.workers.dev/mcp"
+url = "https://gamify.roushan.xyz/mcp"
 ```
 
 **Gemini CLI** (`~/.gemini/settings.json`)
 ```json
-{ "mcpServers": { "gamify": { "httpUrl": "https://gamification-mcp.comfyfw.workers.dev/mcp" } } }
+{ "mcpServers": { "gamify": { "httpUrl": "https://gamify.roushan.xyz/mcp" } } }
 ```
 
 **Claude Desktop / claude.ai:** go to Customize → Connectors → **+ Add** → *Add custom connector*. Paste the URL and choose *No sign-in*.
 
 **Clients that only speak stdio**
 ```json
-{ "mcpServers": { "gamify": { "command": "npx", "args": ["-y", "mcp-remote", "https://gamification-mcp.comfyfw.workers.dev/mcp"] } } }
+{ "mcpServers": { "gamify": { "command": "npx", "args": ["-y", "mcp-remote", "https://gamify.roushan.xyz/mcp"] } } }
 ```
 
 ## What's inside

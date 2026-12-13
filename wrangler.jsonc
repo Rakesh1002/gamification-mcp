@@ -4,8 +4,10 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  // Public on purpose: served at https://gamification-mcp.comfyfw.workers.dev
-  "workers_dev": true,
+  // Public on purpose, served only at https://gamify.roushan.xyz.
+  // Cloudflare creates the DNS record and certificate for the custom domain.
+  "routes": [{ "pattern": "gamify.roushan.xyz", "custom_domain": true }],
+  "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
   // Per-IP limit on /mcp. Keyed on CF-Connecting-IP in src/index.ts.

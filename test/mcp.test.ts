@@ -158,6 +158,30 @@ describe("MCP over Streamable HTTP", () => {
   });
 });
 
+describe("host allowlist", () => {
+  const init = (host: string) =>
+    worker.fetch(
+      new Request(`https://${host}/mcp`, {
+        method: "POST",
+        headers: {
+          host,
+          "content-type": "application/json",
+          accept: "application/json, text/event-stream",
+          "mcp-protocol-version": PROTOCOL,
+        },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }),
+      }),
+      {},
+      ctx,
+    );
+  it("accepts the public custom domain", async () => {
+    expect((await init("gamify.roushan.xyz")).status).toBe(200);
+  });
+  it("rejects other hostnames", async () => {
+    expect((await init("evil.example.com")).status).toBe(403);
+  });
+});
+
 describe("plain HTTP routes", () => {
   const get = (path: string) => worker.fetch(new Request(`http://localhost:8787${path}`), {}, ctx);
   it("serves the landing page with client configs", async () => {

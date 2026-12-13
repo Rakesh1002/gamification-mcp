@@ -2,6 +2,8 @@ import { createMcpHandler } from "agents/mcp/server";
 import { landingHtml, llmsTxt } from "./landing";
 import { createServer, SERVER_NAME, SERVER_VERSION } from "./server";
 
+export const PUBLIC_HOSTNAME = "gamify.roushan.xyz";
+
 export interface Env {
   /** Workers Rate Limiting binding (see wrangler.jsonc). Optional so tests and local runs work without it. */
   RATE_LIMITER?: RateLimit;
@@ -13,6 +15,8 @@ export interface Env {
 // may call it; Origin checks would protect nothing here.
 const mcp = createMcpHandler(createServer, {
   route: "/mcp",
+  // Custom domains need an explicit Host allowlist; localhost covers `wrangler dev` and tests.
+  allowedHostnames: [PUBLIC_HOSTNAME, "localhost", "127.0.0.1"],
   allowedOriginHostnames: "*",
   onerror: (err) => console.error("mcp error", err.message),
 });
