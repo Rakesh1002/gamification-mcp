@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gamification-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Public on purpose: served at https://gamification-mcp.comfyfw.workers.dev
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // Per-IP limit on /mcp. Keyed on CF-Connecting-IP in src/index.ts.
+  "ratelimits": [
+    {
+      "name": "RATE_LIMITER",
+      "namespace_id": "4207",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ]
+}

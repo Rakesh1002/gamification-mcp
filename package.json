@@ -1,0 +1,31 @@
+{
+  "name": "gamification-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Public remote MCP server that helps coding agents design gamification with the 8 Core Drives framework (unofficial companion to Yu-kai Chou's Actionable Gamification).",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.36.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261210.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11",
+    "wrangler": "4.173.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rakesh1002/gamification-mcp"
+  },
+  "homepage": "https://gamification-mcp.comfyfw.workers.dev"
+}
